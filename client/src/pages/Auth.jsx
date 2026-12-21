@@ -1,19 +1,45 @@
 import React from 'react'
 import { BsRobot } from "react-icons/bs";
+import { HiMiniSparkles } from "react-icons/hi2";
+import { motion } from "motion/react";
+import { FcGoogle } from "react-icons/fc";
 
 function Auth() {
   return (
-    <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#fsf3f3]'>
-      <div className='w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-gray-200'>
+    <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#f3f3f3]'>
+      <motion.div
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.05 }}
+        className='w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-gray-200'>
         <div className='flex items-center justify-center gap-3 mb-6'>
           <div className='bg-black text-white p-2 rounded-lg'>
             <BsRobot size={20} />
           </div>
           <h2 className='font-semibold text-lg'>InterviewAI</h2>
         </div>
-      </div>
+        {/* leading-snug is a Tailwind CSS utility class that sets a slightly tighter line height on text. */}
+        <h1 className='text-center text-2xl md:text-3xl font-semibold leading-snug mb-4'>
+          Continue with {"  "}
+          <span className='bg-teal-100 text-teal-600 px-3 py-1 rounded-full inline-flex items-center gap-2'>
+            <HiMiniSparkles size={18} />
+            AI Smart Interview
+          </span>
+        </h1>
+        <p className='text-center text-gray-500 text-sm md:text-base leading-relaxed mb-8'>
+          Sign in to practice smarter with AI mock interviews, track every step of your progress, and unlock peak interview performance. </p>
+
+        <motion.button 
+        whileHover={{ opacity:0.9, scale: 1.03 }}
+        whileTap={{ opacity: 1, scale: 0.95 }}
+        className='w-full bg-black text-white py-3 rounded-full gap-3 shadow-md flex items-center justify-center'
+        >
+          <FcGoogle size={20} />
+          Continue with Google
+        </motion.button>
+      </motion.div>
     </div>
   )
 }
 
-export default Auth
+export default Auth;
