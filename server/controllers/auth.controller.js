@@ -24,3 +24,13 @@ export const googleAuth = async (req, res) => {
     res.status(500).json({ message: `Google Authentication Errros : ${error}` });
   }
 };
+
+const logOut = async (req, res) => {
+    try{
+        await res.clearCookie("token");
+        return res.status(200).json({message: "User logged out successfully"}); 
+    }catch(error){
+        console.error("Error in logOut controller:", error);
+        res.status(500).json({ message: `Logout Error : ${error}` });
+    }
+};
