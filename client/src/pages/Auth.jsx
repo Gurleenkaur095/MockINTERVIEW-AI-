@@ -3,8 +3,17 @@ import { BsRobot } from "react-icons/bs";
 import { HiMiniSparkles } from "react-icons/hi2";
 import { motion } from "motion/react";
 import { FcGoogle } from "react-icons/fc";
+import { auth, provider } from '../utils/firebase';
+import { signInWithPopup } from 'firebase/auth';
 
 function Auth() {
+  const handleGoogleSignIn = async () => {
+    try{
+      const response = await signInWithPopup(auth, provider);
+      console.log(response);
+    }catch(error){
+      console.error("Error signing in with Google:", error);
+    }
   return (
     <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#f3f3f3]'>
       <motion.div
@@ -30,6 +39,7 @@ function Auth() {
           Sign in to practice smarter with AI mock interviews, track every step of your progress, and unlock peak interview performance. </p>
 
         <motion.button 
+        onClick={handleGoogleSignIn}
         whileHover={{ opacity:0.9, scale: 1.03 }}
         whileTap={{ opacity: 1, scale: 0.95 }}
         className='w-full bg-black text-white py-3 rounded-full gap-3 shadow-md flex items-center justify-center'
