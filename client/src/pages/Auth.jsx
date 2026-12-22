@@ -14,6 +14,7 @@ function Auth() {
     }catch(error){
       console.error("Error signing in with Google:", error);
     }
+  };
   return (
     <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#f3f3f3]'>
       <motion.div
