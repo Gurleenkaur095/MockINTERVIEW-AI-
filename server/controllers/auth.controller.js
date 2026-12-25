@@ -1,5 +1,6 @@
 // frontend data -> create user -> token -> cookie
 import User from "../models/user.model.js";
+import genToken from "../config/token.js";
 
 export const googleAuth = async (req, res) => {
   try {
@@ -10,7 +11,7 @@ export const googleAuth = async (req, res) => {
             name, email
         });
     }
-    let token = genToken(user._id);
+    let token = await genToken(user._id);
     res.cookie("token", token, {
         httpOnly : true,
         secure: false,
@@ -25,7 +26,7 @@ export const googleAuth = async (req, res) => {
   }
 };
 
-const logOut = async (req, res) => {
+export const logOut = async (req, res) => {
     try{
         await res.clearCookie("token");
         return res.status(200).json({message: "User logged out successfully"}); 

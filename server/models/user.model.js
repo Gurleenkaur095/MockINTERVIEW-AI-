@@ -8,13 +8,13 @@ const userSchema = new mongoose.Schema({
     email: {
         type: String,
         required : true,
-        uinique : true
+        unique : true
     },
     credits: {
         type: Number,
         default : 100
     }
-}, {timesatmps : true});
+}, { timestamps : true });
 
 const User = mongoose.model("User", userSchema); // creates a User model based on the userSchema
 
