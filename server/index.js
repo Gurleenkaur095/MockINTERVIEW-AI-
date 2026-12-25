@@ -4,6 +4,7 @@ import dotenv from "dotenv"; // loads environment variables from .env file
 import cors from "cors"; // middleware to enable CORS
 import cookieParser from "cookie-parser"; // middleware to parse cookies from incoming requests
 import authRouter from "./routes/auth.route.js"; // imports the auth router
+import userRouter from "./routes/user.route.js";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(express.json()); // middleware to parse incoming JSON requests
 app.use(cookieParser()); // middleware to parse cookies from incoming requests
 
 app.use("/api/auth", authRouter); // mounts the authRouter on the /api/auth path
+app.use("/api/user", userRouter);
 
 const PORT = Number(process.env.PORT || 8000);
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
