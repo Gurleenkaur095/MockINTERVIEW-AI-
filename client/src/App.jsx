@@ -16,14 +16,14 @@ function App() {
       try{
         const result = await axios.get(serverUrl + "/api/user/current-user",
         {withCredentials: true})
-        dispatch(setUserData(result.data))
+        dispatch(setUserData(result.data)) // setting data from user into store
       }catch(error){
         console.log(error);
-        dispatch(setUserData(null));
+        dispatch(setUserData(null)); // in case of error set user data to null
       }
     }
     getUser(); // calling in useEffect
-  }, []);
+  }, [dispatch]);
   return (
     <Routes>
       <Route path="/" element = {<Home />} />

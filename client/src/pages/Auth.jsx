@@ -7,19 +7,34 @@ import { auth, provider } from '../utils/firebase';
 import { signInWithPopup } from 'firebase/auth';
 import axios from 'axios';
 import { serverUrl } from '../App';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { setUserData } from '../redux/userSlice';
 
 function Auth() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const handleGoogleSignIn = async () => {
-    try{
+    try {
       const response = await signInWithPopup(auth, provider);
       let User = response.user;
       let name = User.displayName;
       let email = User.email;
-      const result = await axios.post(serverUrl + "/api/auth/google", {name, email}, {withCredentials: true});
+      const result = await axios.post(serverUrl + "/api/auth/google", { name, email }, { withCredentials: true });
       console.log(result.data);
-    }catch(error){
+      // Store authenticated user data in Redux
+      dispatch(setUserData(result.data.user));
+
+      // Navigate to Home after successful login
+      // navigate("/");
+
+    } catch (error) {
       console.error("Error signing in with Google:", error);
+      dispatch(setUserData(null));
+
     }
+
   };
   return (
     <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#f3f3f3]'>
@@ -45,11 +60,11 @@ function Auth() {
         <p className='text-center text-gray-500 text-sm md:text-base leading-relaxed mb-8'>
           Sign in to practice smarter with AI mock interviews, track every step of your progress, and unlock peak interview performance. </p>
 
-        <motion.button 
-        onClick={handleGoogleSignIn}
-        whileHover={{ opacity:0.9, scale: 1.03 }}
-        whileTap={{ opacity: 1, scale: 0.95 }}
-        className='w-full bg-black text-white py-3 rounded-full gap-3 shadow-md flex items-center justify-center'
+        <motion.button
+          onClick={handleGoogleSignIn}
+          whileHover={{ opacity: 0.9, scale: 1.03 }}
+          whileTap={{ opacity: 1, scale: 0.95 }}
+          className='w-full bg-black text-white py-3 rounded-full gap-3 shadow-md flex items-center justify-center'
         >
           <FcGoogle size={20} />
           Continue with Google
