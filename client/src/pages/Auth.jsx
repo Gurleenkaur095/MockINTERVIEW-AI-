@@ -43,12 +43,14 @@ function Auth() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.05 }}
         className='w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-gray-200'>
+
         <div className='flex items-center justify-center gap-3 mb-6'>
           <div className='bg-black text-white p-2 rounded-lg'>
             <BsRobot size={20} />
           </div>
           <h2 className='font-semibold text-lg'>InterviewAI</h2>
         </div>
+
         {/* leading-snug is a Tailwind CSS utility class that sets a slightly tighter line height on text. */}
         <h1 className='text-center text-2xl md:text-3xl font-semibold leading-snug mb-4'>
           Continue with {"  "}
