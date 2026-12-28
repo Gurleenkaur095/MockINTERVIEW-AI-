@@ -41,17 +41,31 @@ function Navbar() {
             {showCreditPopup && (
               <div className='absolute right-[-50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded p-5 z-50'>
                 <p className='text-sm text-gray-600 mb-4'> Need more credits to continue interviews?</p>
-                <button onClick={()=>navigate("/pricing")}
-                className='w-full bg-black text-white py-2 rounded-lg text-sm '>Buy more credits</button>
+                <button onClick={() => navigate("/pricing")}
+                  className='w-full bg-black text-white py-2 rounded-lg text-sm '>Buy more credits</button>
               </div>
             )}
           </div>
 
           {/* icons */}
           <div className='relative'>
-            <button className='w-9 h-9 flex items-center justify-center bg-black text-white rounded-full text-md font-semibold'>
+            <button
+              onClick={()=> setShowUserPopup(!showUserPopup)}
+              className='w-9 h-9 flex items-center justify-center bg-black text-white rounded-full text-md font-semibold'>
               {userData ? userData?.name.slice(0, 1).toUpperCase() : <FaUserAstronaut size={16} />}
             </button>
+
+            {showUserPopup && (
+              <div className='absolute right-0 mt-3 w-48 bg-white shadow-xl border border-gray-200 rounded-xl p-4 z-50'>
+                <p className='text-md text-blue-500 font-medium mb-1'> {userData?.name}</p>
+                <button onClick={()=> navigate("/history")}
+                className='w-full text-left text-sm py-2 hover:text-black text-gray-600'>Interview History</button>
+
+                <button className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
+                  <HiOutlineLogout size={16}/> Logout
+                </button>
+              </div>
+            )}
           </div>
 
         </div>
