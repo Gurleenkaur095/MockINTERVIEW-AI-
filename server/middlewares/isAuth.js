@@ -15,7 +15,7 @@ const isAuth = (req, res, next) => {
         if(!verifyToken){
             return res.status(401).json({message: "Unauthorized: User doesn't have a valid token"});
         }
-        req.userId = verifyToken.id; // user id will be stored in req.userId
+        req.userId = verifyToken.userId; // user id will be stored in req.userId
         next(); // call the next middleware or route handler
 
     }catch(error){
