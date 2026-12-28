@@ -32,7 +32,10 @@ function Navbar() {
           {/* credits */}
           <div className='relative'>
             <button
-              onClick={() => setShowCreditPopup(!showCreditPopup)}
+              onClick={() => {
+                setShowCreditPopup(!showCreditPopup);
+                setShowUserPopup(false)
+              }}
               className='flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-md hover:bg-gray-200 transition'>
               <BsCoin size={20} />
               {userData?.credits || 0}
@@ -50,7 +53,10 @@ function Navbar() {
           {/* icons */}
           <div className='relative'>
             <button
-              onClick={()=> setShowUserPopup(!showUserPopup)}
+              onClick={()=> {
+                setShowUserPopup(!showUserPopup);
+                setShowCreditPopup(false);
+              }}
               className='w-9 h-9 flex items-center justify-center bg-black text-white rounded-full text-md font-semibold'>
               {userData ? userData?.name.slice(0, 1).toUpperCase() : <FaUserAstronaut size={16} />}
             </button>
