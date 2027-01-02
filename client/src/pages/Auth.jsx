@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { setUserData } from '../redux/userSlice';
 
-function Auth() {
+function Auth({isModel = false}) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -37,12 +37,15 @@ function Auth() {
 
   };
   return (
-    <div className='flex justify-center items-center w-full min-h-screen px-4 py-20 bg-[#f3f3f3]'>
+    <div className={`w-full
+    ${isModel ? "py-4" : "flex justify-center items-center min-h-screen px-4 py-20 bg-[#f3f3f3]"}`}>
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.05 }}
-        className='w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-gray-200'>
+        className={`w-full 
+        ${isModel} ? "max-w-md p-8 border rounded-3xl" : "max-w-lg rounded-4xl p-12"}
+        border border-gray-200 bg-white shadow-2xl`}>
 
         <div className='flex items-center justify-center gap-3 mb-6'>
           <div className='bg-black text-white p-2 rounded-lg'>

@@ -1,17 +1,35 @@
 import React, { useState } from 'react'
 import { motion } from "motion/react";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { BsRobot, BsCoin } from 'react-icons/bs';
 import { HiOutlineLogout } from 'react-icons/hi';
 import { FaUserAstronaut } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-
+import { serverUrl } from '../App';
+import { linkWithCredential } from 'firebase/auth';
+import { setUserData } from '../redux/userSlice';
+import axios from 'axios';
+import AuthModel from './AuthModel';
 
 function Navbar() {
   const { userData } = useSelector((state) => { return state.user });
   const [showCreditPopup, setShowCreditPopup] = useState(false);
   const [showUserPopup, setShowUserPopup] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [showAuthModel, setShowAuthModel] = useState(false);
+
+  const handleLogout = async ()=>{
+    try{
+      await axios.get(serverUrl + "/api/auth/logout", {WithCredential: true})
+      dispatch(setUserData(null))
+      setShowCreditPopup(false)
+      setShowUserPopup(false)
+      navigate("/")
+    }catch(error){
+      console.log(error);
+    }
+  }
   return (
     <div className='bg-[#f3f3f3] flex justify-center px-4 pt-6'>
       <motion.div
@@ -33,6 +51,10 @@ function Navbar() {
           <div className='relative'>
             <button
               onClick={() => {
+                if(!userData) {
+                  setShowAuthModel(true)
+                  return;
+                }
                 setShowCreditPopup(!showCreditPopup);
                 setShowUserPopup(false)
               }}
@@ -54,6 +76,10 @@ function Navbar() {
           <div className='relative'>
             <button
               onClick={()=> {
+                if(!userData) {
+                  setShowAuthModel(true)
+                  return;
+                }
                 setShowUserPopup(!showUserPopup);
                 setShowCreditPopup(false);
               }}
@@ -67,7 +93,8 @@ function Navbar() {
                 <button onClick={()=> navigate("/history")}
                 className='w-full text-left text-sm py-2 hover:text-black text-gray-600'>Interview History</button>
 
-                <button className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
+                <button onClick={handleLogout}
+                className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
                   <HiOutlineLogout size={16}/> Logout
                 </button>
               </div>
@@ -76,6 +103,8 @@ function Navbar() {
 
         </div>
       </motion.div>
+
+      {showAuthModel && <AuthModel onClose={()=> setShowAuthModel(false)}/>}
     </div>
   )
 }
